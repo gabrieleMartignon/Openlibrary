@@ -99,7 +99,7 @@ tests        unit tests
 **Gabriele Martignon** | FullStack Web & Web3 Developer
 
 -  [LinkedIn](https://www.linkedin.com/in/gabrielemartignon)
--  gabrielemartignon@gmail.com
+-  [Email](gabrielemartignon@gmail.com)
 -  [GitHub](https://github.com/gabrieleMartignon)
 
 
