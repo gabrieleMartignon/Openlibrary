@@ -9,6 +9,8 @@ const noCoverStyle =
 const actionStyle =
   "p-1 flex text-accent text-xl cursor-pointer hover:scale-120 transition-all ease-in-out duration-150";
 
+
+  // Factory Pattern
 export function createCover(work: Work): HTMLElement {
   if (!work.cover_id) {
     const noCover = document.createElement("div");

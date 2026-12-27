@@ -45,6 +45,7 @@ async function fillDescription(
   }
 }
 
+// Factory Pattern
 function createCard(work: Work): HTMLElement {
   const card = document.createElement("article");
   card.className = cardStyle;
