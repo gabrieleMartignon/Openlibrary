@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  font-family: monospace;
+}
+/* Colori*/
+@theme {
+  --color-paper: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-line: #dcdbd5;
+  --color-ink: #1d2320;
+  --color-ink-muted: #5c625e;
+  --color-accent: #2e6a4f;
+  --color-accent-soft: #e6f0e9;
+  --color-danger: #b42318;
+  --color-favorite: #f2c230;
+  --color-random: #2563a8;
+
+  --animate-fast-pulse: fast-pulse 1.3s ease-in-out infinite;
+
+  /* Animazione caricamento*/
+
+  @keyframes fast-pulse {
+    0%,
+    100% {
+      opacity: 0.7;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+}
