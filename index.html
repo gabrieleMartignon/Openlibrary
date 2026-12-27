@@ -13,7 +13,7 @@
   >
     <div
       id="inputContainer"
-      class="group absolute z-10 scale-125 md:scale-200 transition-all ease-initial duration-700"
+      class="group absolute top-[33%] z-10 scale-125 md:scale-200 transition-all ease-initial duration-700"
     >
       <svg
         class="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-ink-muted group-focus-within:text-accent transition-colors"
@@ -35,27 +35,26 @@
         autocomplete="off"
         class="pl-10 pr-4 py-2 rounded-2xl outline-none border-2 border-line focus:border-accent bg-surface [&::-webkit-search-cancel-button]:hidden!"
       />
-      <div class="absolute top-full left-0 w-full mt-2 px-1 flex justify-between">
-        
-      </div>
       <ul
         id="suggestions"
         class="invisible max-h-0 opacity-0 duration-300 absolute top-full left-0 z-10 w-full overflow-y-auto rounded-xl border-2 border-line bg-surface py-1 shadow-lg transition-all ease-in-out"
       ></ul>
     </div>
-    <button id="favoritesButton" type="button" class="flex items-center gap-1 text-sm text-ink-muted cursor-pointer hover:text-accent hover:scale-110 transition-all ease-in-out duration-150">
-      <iconify-icon icon="ph:star" aria-hidden="true"></iconify-icon>
-      Preferiti
-    </button>
-    <button id="randomButton" type="button" class="flex items-center gap-1 text-sm text-ink-muted cursor-pointer hover:text-accent hover:scale-110 transition-all ease-in-out duration-150">
-      <iconify-icon icon="ph:shuffle" aria-hidden="true"></iconify-icon>
-      A caso
-    </button>
     <div
       id="booksContainerWrapper"
-      class="opacity-0 border border-line w-full min-h-[90vh] px-4 md:px-8 xl:px-15 flex flex-col justify-center items-center transition-all ease-in-out duration-500"
+      class="opacity-0 invisible border border-line w-full min-h-[90vh] px-4 md:px-8 xl:px-15 flex flex-col justify-center items-center transition-all ease-in-out duration-500"
     >
-      <hr class="border border-line w-full mt-36" />
+      <div class="z-10 w-full mt-28 flex justify-between">
+        <button id="favoritesButton" type="button" class="flex items-center gap-2 px-4 py-1 rounded-lg text-base md:text-lg bg-favorite text-ink cursor-pointer hover:scale-110 transition-all ease-in-out duration-150">
+          <iconify-icon icon="ph:star" aria-hidden="true"></iconify-icon>
+          Your Favourites
+        </button>
+        <button id="randomButton" type="button" class="flex items-center gap-2 px-4 py-1 rounded-lg text-base md:text-lg bg-random text-white cursor-pointer hover:scale-110 transition-all ease-in-out duration-150">
+          <iconify-icon icon="ph:shuffle" aria-hidden="true"></iconify-icon>
+          Shuffle
+        </button>
+      </div>
+      <hr class="border border-line w-full mt-3" />
       <div id="booksContainer" class="w-full max-w-7xl grow flex flex-wrap content-center justify-center gap-5 md:gap-8 mt-6 md:mt-10"></div>
       <img
         src="./src/assets/images/open-book.svg"
@@ -80,14 +79,17 @@
     <dialog
       id="bookModal"
       aria-labelledby="bookModalTitle"
-      class="m-auto w-[92%] lg:w-[80%] max-w-none h-[90vh] max-h-none open:flex flex-col bg-surface text-ink rounded-lg shadow-2xl outline-none scale-100 opacity-100 starting:scale-95 starting:opacity-0 transition-all ease-out duration-300 backdrop:bg-ink/20 backdrop:backdrop-blur-md"
+      class="m-auto w-[92%] md:w-[64%] lg:w-[56%] max-w-none h-[70vh] md:h-[63vh] min-h-80 max-h-none open:flex flex-col bg-surface text-ink rounded-lg shadow-2xl outline-none scale-100 opacity-100 starting:scale-95 starting:opacity-0 transition-all ease-out duration-300 backdrop:bg-ink/20 backdrop:backdrop-blur-md"
     >
-      <button id="closeModal" type="button" aria-label="Torna ai libri" class="m-2 md:m-4 p-2 w-fit shrink-0 rounded-full text-black cursor-pointer hover:scale-120 transition-all ease-in-out duration-150">
-          <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 12H5M11 6l-6 6 6 6"></path>
-          </svg>
-      </button>
-      <div id="bookModalContent" class="grow overflow-y-auto flex flex-col md:flex-row gap-6 md:gap-10 px-5 md:px-8 xl:px-15 pb-10"></div>
+      <div class="m-2 shrink-0 flex justify-between items-center">
+        <button id="closeModal" type="button" aria-label="Torna ai libri" class="p-2 rounded-full text-black cursor-pointer hover:scale-120 transition-all ease-in-out duration-150">
+            <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6"></path>
+            </svg>
+        </button>
+        <div id="bookModalActions" class="flex gap-2 pr-2 md:pr-4"></div>
+      </div>
+      <div id="bookModalContent" class="grow overflow-y-auto flex flex-col md:flex-row gap-6 px-5 md:px-8 pb-8"></div>
     </dialog>
   </body>
 </html>
