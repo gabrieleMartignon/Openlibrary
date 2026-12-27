@@ -13,18 +13,14 @@
     <clipPath id="pageR"><path d="M436 86 Q338 62 240 92 L240 252 Q338 224 436 246 Z"/></clipPath>
   </defs>
 
-  <!-- ombra sul piano -->
   <ellipse cx="240" cy="282" rx="214" ry="13" fill="#1D2433" opacity="0.12"/>
 
-  <!-- copertina di stoffa -->
   <path d="M28 100 Q134 78 240 104 Q346 78 452 100 L452 264 Q346 242 240 270 Q134 242 28 264 Z" fill="#2E5E4E"/>
 
-  <!-- spessore delle pagine -->
   <path d="M38 94 Q140 72 240 100 Q340 72 442 94 L442 256 Q340 234 240 262 Q140 234 38 256 Z" fill="#D9DDD3"/>
   <path d="M40 252 Q141 230 240 258 Q339 230 440 252" fill="none" stroke="#B9C0B4" stroke-width="1"/>
   <path d="M42 249 Q141 227 240 255 Q339 227 438 249" fill="none" stroke="#B9C0B4" stroke-width="1"/>
 
-  <!-- pagina sinistra -->
   <path d="M44 86 Q142 62 240 92 L240 252 Q142 224 44 246 Z" fill="#FBFBF8" stroke="#1D2433" stroke-width="1.5" stroke-linejoin="round"/>
   <rect x="196" y="60" width="44" height="200" fill="url(#spineL)" clip-path="url(#pageL)"/>
   <g fill="none" stroke="#B9C0B4" stroke-width="3" stroke-linecap="round">
@@ -37,7 +33,6 @@
     <path d="M68 202 Q120 186 160 192"/>
   </g>
 
-  <!-- pagina destra -->
   <path d="M436 86 Q338 62 240 92 L240 252 Q338 224 436 246 Z" fill="#FBFBF8" stroke="#1D2433" stroke-width="1.5" stroke-linejoin="round"/>
   <rect x="240" y="60" width="44" height="200" fill="url(#spineR)" clip-path="url(#pageR)"/>
   <path d="M266 108 Q310 94 352 100" fill="none" stroke="#1D2433" stroke-width="4" stroke-linecap="round"/>
@@ -50,16 +45,12 @@
     <path d="M266 210 Q320 194 372 204"/>
   </g>
 
-  <!-- dorso -->
   <path d="M240 92 L240 252" stroke="#1D2433" stroke-width="1.5"/>
 
-  <!-- segnalibro di stoffa -->
   <path d="M245 94 L257 96 L259 300 L252 291 L245 300 Z" fill="#D9A441"/>
   <path d="M245 94 L257 96 L257.4 120 L245.2 118 Z" fill="#1D2433" opacity="0.12"/>
-  <!-- marchio: nome del brand -->
   <text x="240" y="362" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="46" letter-spacing="-0.5">
     <tspan fill="#1D2320">Open</tspan><tspan fill="#2E6A4F" font-weight="700">Library</tspan>
   </text>
-  <!-- filetto dorato sotto il nome, richiama il segnalibro -->
   <rect x="212" y="378" width="56" height="3" rx="1.5" fill="#D9A441"/>
 </svg>

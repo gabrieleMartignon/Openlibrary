@@ -1,12 +1,11 @@
 import { bookImgTag, booksContainer, pagination } from "./tags";
-import { getBookDetails } from "../api/bookDetails";
+import { getDescription } from "../api/bookDetails";
 import {
   createBookLink,
   createCover,
   createFavoriteButton,
   getAuthorNames,
 } from "./bookInfo";
-import { openBookModal } from "./bookModal";
 import type { stateType } from "../state/state";
 import type { Work } from "../types/openLibrary";
 
@@ -14,7 +13,7 @@ export const booksPerPage = 6;
 let loadingId = 0;
 
 const cardStyle =
-  "w-full max-w-md h-58 md:w-80 md:h-60 xl:w-88 2xl:w-100 group z-10 border border-line rounded-lg overflow-hidden flex bg-surface shadow-sm cursor-pointer hover:border-accent hover:shadow-lg scale-100 opacity-100 starting:scale-90 starting:opacity-0 transition-all ease-out duration-500";
+  "w-full max-w-md h-58 md:w-80 md:h-65 xl:w-88 2xl:w-100 group z-10 border border-line rounded-lg overflow-hidden flex bg-surface shadow-sm hover:border-accent hover:shadow-lg scale-100 opacity-100 starting:scale-90 starting:opacity-0 transition-all ease-out duration-500";
 
 export default function updateLoaderState(state: stateType) {
   switch (state.container) {
@@ -26,7 +25,7 @@ export default function updateLoaderState(state: stateType) {
       break;
     case "Error":
       bookImgTag?.classList.remove("animate-fast-pulse");
-      booksContainer.textContent = "Caricamento fallito";
+      booksContainer.textContent = "Loading failed";
       break;
     case "Success":
       bookImgTag?.classList.remove("animate-fast-pulse");
@@ -35,14 +34,12 @@ export default function updateLoaderState(state: stateType) {
   }
 }
 
-// la descrizione arriva dopo, con un'altra chiamata
 async function fillDescription(
   description: HTMLParagraphElement,
   work: Work,
 ): Promise<void> {
   try {
-    const details = await getBookDetails(work);
-    description.textContent = details.description;
+    description.textContent = await getDescription(work);
   } catch (e: unknown) {
     console.error(e);
   }
@@ -51,22 +48,14 @@ async function fillDescription(
 function createCard(work: Work): HTMLElement {
   const card = document.createElement("article");
   card.className = cardStyle;
-  card.addEventListener("click", () => openBookModal(work));
 
   const coverBox = document.createElement("div");
   coverBox.className = "w-2/5 h-full shrink-0 overflow-hidden bg-accent-soft";
   coverBox.append(createCover(work));
 
   const title = document.createElement("h2");
-  title.className = "text-base font-bold";
-  const titleButton = document.createElement("button");
-  titleButton.type = "button";
-  titleButton.className = "text-left cursor-pointer";
-  const titleText = document.createElement("span");
-  titleText.className = "line-clamp-2";
-  titleText.textContent = work.title;
-  titleButton.append(titleText);
-  title.append(titleButton);
+  title.className = "text-base font-bold line-clamp-2";
+  title.textContent = work.title;
 
   const authors = document.createElement("p");
   authors.className = "text-sm text-ink-muted line-clamp-1";
@@ -88,7 +77,7 @@ function createCard(work: Work): HTMLElement {
   return card;
 }
 
-// aspetta che le copertine siano caricate
+// keep the loader until all the covers are ready
 async function waitForCovers(cards: HTMLElement[]): Promise<void> {
   const covers = cards.flatMap((card) => [...card.querySelectorAll("img")]);
   await Promise.allSettled(covers.map((cover) => cover.decode()));
@@ -100,8 +89,8 @@ export async function updateBooks(state: stateType): Promise<void> {
     updateLoaderState({ container: "Success" });
     booksContainer.textContent =
       state.view === "favorites"
-        ? "Non hai ancora libri nei preferiti"
-        : "Nessun libro trovato";
+        ? "You have no favourite books yet"
+        : "No books found";
     return;
   }
 
@@ -112,7 +101,7 @@ export async function updateBooks(state: stateType): Promise<void> {
 
   const currentId = loadingId;
   await waitForCovers(cards);
-  // è partita un'altra ricerca, queste card non servono più
+  // a new search started, skip the old cards
   if (currentId !== loadingId) return;
 
   updateLoaderState({ container: "Success" });

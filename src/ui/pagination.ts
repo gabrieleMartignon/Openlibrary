@@ -11,10 +11,9 @@ export function updatePagination(state: stateType): void {
   const page = state.page ?? 1;
   const totalPages = getTotalPages(state.fetchedData?.works.length ?? 0);
 
-  pageLabel.textContent = `Pagina ${page} di ${totalPages}`;
+  pageLabel.textContent = `Page ${page} of ${totalPages}`;
   prevButton.disabled = page <= 1;
   nextButton.disabled = page >= totalPages;
-  // con una pagina sola la paginazione non serve
   pagination.classList.toggle("invisible", totalPages <= 1);
 }
 

@@ -1,6 +1,6 @@
 export type Category = {
   name: string;
-  icon: string; // nome dell'icona Iconify: "raccolta:icona"
+  icon: string; // Iconify name
 };
 
 const categories: Category[] = [

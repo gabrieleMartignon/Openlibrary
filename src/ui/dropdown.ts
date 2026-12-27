@@ -34,14 +34,11 @@ export function setDropdownOpen(isOpen: boolean): void {
   ul.classList.toggle("max-h-0", !isOpen);
   ul.classList.toggle("max-h-64", isOpen);
   ul.classList.toggle("opacity-0", !isOpen);
-  ul.classList.toggle("z-10", !isOpen);
 }
 
 export function selectCategory(category: string, page = 1): void {
   input.value = category;
   input.focus();
   setDropdownOpen(false);
-  getSearchedCategory(category.toLowerCase(), page).catch((e) => {
-    console.error(e);
-  });
+  getSearchedCategory(category.toLowerCase(), page);
 }

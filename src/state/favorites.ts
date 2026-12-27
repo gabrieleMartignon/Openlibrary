@@ -18,7 +18,11 @@ export function toggleFavorite(work: Work): void {
     return;
   }
 
-  const { key, title, cover_id, authors, first_publish_year, edition_count } = work;
-  favorites.push({ key, title, cover_id, authors, first_publish_year, edition_count });
+  favorites.push({
+    key: work.key,
+    title: work.title,
+    cover_id: work.cover_id,
+    authors: work.authors,
+  });
   localStorage.setItem(storageKey, JSON.stringify(favorites));
 }

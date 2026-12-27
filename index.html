@@ -2,18 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/images/open-book.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>js-advanced</title>
+    <title>Open Library Search</title>
     <link rel="stylesheet" href="./src/style.css" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body
-    class="flex justify-center items-center flex-col min-h-screen w-[92%] lg:w-[80%] mx-auto bg-paper text-ink has-[dialog[open]]:overflow-hidden"
+    class="flex justify-center items-center flex-col min-h-screen w-[92%] lg:w-[80%] mx-auto bg-paper text-ink"
   >
     <div
       id="inputContainer"
-      class="group absolute top-[33%] z-10 scale-125 md:scale-200 transition-all ease-initial duration-700"
+      class="group absolute top-[33%] z-20 scale-125 md:scale-200 transition-all ease-initial duration-700"
     >
       <svg
         class="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-ink-muted group-focus-within:text-accent transition-colors"
@@ -28,7 +28,7 @@
         <path d="M20 20l-3.5-3.5"></path>
       </svg>
 
-      <label for="searchInput" class="sr-only">Cerca una categoria</label>
+      <label for="searchInput" class="sr-only">Search a category</label>
       <input
         type="search"
         id="searchInput"
@@ -44,12 +44,12 @@
       id="booksContainerWrapper"
       class="opacity-0 invisible border border-line w-full min-h-[90vh] px-4 md:px-8 xl:px-15 flex flex-col justify-center items-center transition-all ease-in-out duration-500"
     >
-      <div class="z-10 w-full mt-28 flex justify-between">
-        <button id="favoritesButton" type="button" class="flex items-center gap-2 px-4 py-1 rounded-lg text-base md:text-lg bg-favorite text-ink cursor-pointer hover:scale-110 transition-all ease-in-out duration-150">
+      <div class="z-10 w-full h-[60px] flex items-center justify-between mt-20 xl:px-40 xl:mt-5">
+        <button id="favoritesButton" type="button" class="flex items-center gap-2 px-2 sm:px-4 py-1 rounded-lg text-base md:text-lg bg-favorite text-ink cursor-pointer hover:scale-110 transition-all ease-in-out duration-150">
           <iconify-icon icon="ph:star" aria-hidden="true"></iconify-icon>
           Your Favourites
         </button>
-        <button id="randomButton" type="button" class="flex items-center gap-2 px-4 py-1 rounded-lg text-base md:text-lg bg-random text-white cursor-pointer hover:scale-110 transition-all ease-in-out duration-150">
+        <button id="randomButton" type="button" class="flex items-center gap-2 px-2 sm:px-4 py-1 rounded-lg text-base md:text-lg bg-random text-white cursor-pointer hover:scale-110 transition-all ease-in-out duration-150">
           <iconify-icon icon="ph:shuffle" aria-hidden="true"></iconify-icon>
           Shuffle
         </button>
@@ -62,34 +62,19 @@
         sizes="50"
         class="fixed w-3/5 md:w-auto top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 transition-all ease-in-out duration-500"
       />
-      <nav id="pagination" aria-label="Paginazione" class="invisible z-10 h-[70px] shrink-0 flex items-center gap-4">
-        <button id="prevPage" type="button" aria-label="Pagina precedente" class="p-3 md:p-2 rounded-full text-accent cursor-pointer hover:scale-120 disabled:opacity-30 disabled:cursor-default disabled:hover:scale-100 transition-all ease-in-out duration-150">
+      <nav id="pagination" aria-label="Pagination" class="invisible z-10 h-[70px] shrink-0 flex items-center gap-4">
+        <button id="prevPage" type="button" aria-label="Previous page" class="p-3 md:p-2 rounded-full text-accent cursor-pointer hover:scale-120 disabled:opacity-30 disabled:cursor-default disabled:hover:scale-100 transition-all ease-in-out duration-150">
           <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M11 6l-6 6 6 6"></path>
           </svg>
         </button>
         <span id="pageLabel"></span>
-        <button id="nextPage" type="button" aria-label="Pagina successiva" class="p-3 md:p-2 rounded-full text-accent cursor-pointer hover:scale-120 disabled:opacity-30 disabled:cursor-default disabled:hover:scale-100 transition-all ease-in-out duration-150">
+        <button id="nextPage" type="button" aria-label="Next page" class="p-3 md:p-2 rounded-full text-accent cursor-pointer hover:scale-120 disabled:opacity-30 disabled:cursor-default disabled:hover:scale-100 transition-all ease-in-out duration-150">
           <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6"></path>
           </svg>
         </button>
       </nav>
     </div>
-    <dialog
-      id="bookModal"
-      aria-labelledby="bookModalTitle"
-      class="m-auto w-[92%] md:w-[64%] lg:w-[56%] max-w-none h-[70vh] md:h-[63vh] min-h-80 max-h-none open:flex flex-col bg-surface text-ink rounded-lg shadow-2xl outline-none scale-100 opacity-100 starting:scale-95 starting:opacity-0 transition-all ease-out duration-300 backdrop:bg-ink/20 backdrop:backdrop-blur-md"
-    >
-      <div class="m-2 shrink-0 flex justify-between items-center">
-        <button id="closeModal" type="button" aria-label="Torna ai libri" class="p-2 rounded-full text-black cursor-pointer hover:scale-120 transition-all ease-in-out duration-150">
-            <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5M11 6l-6 6 6 6"></path>
-            </svg>
-        </button>
-        <div id="bookModalActions" class="flex gap-2 pr-2 md:pr-4"></div>
-      </div>
-      <div id="bookModalContent" class="grow overflow-y-auto flex flex-col md:flex-row gap-6 px-5 md:px-8 pb-8"></div>
-    </dialog>
   </body>
 </html>

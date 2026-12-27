@@ -3,7 +3,6 @@
 :root {
   font-family: monospace;
 }
-/* Colori*/
 @theme {
   --color-paper: #f6f5f1;
   --color-surface: #ffffff;
@@ -17,8 +16,6 @@
   --color-random: #2563a8;
 
   --animate-fast-pulse: fast-pulse 1.3s ease-in-out infinite;
-
-  /* Animazione caricamento*/
 
   @keyframes fast-pulse {
     0%,

@@ -9,7 +9,6 @@ const noCoverStyle =
 const actionStyle =
   "p-1 flex text-accent text-xl cursor-pointer hover:scale-120 transition-all ease-in-out duration-150";
 
-// se manca la copertina metto un'icona
 export function createCover(work: Work): HTMLElement {
   if (!work.cover_id) {
     const noCover = document.createElement("div");
@@ -24,7 +23,7 @@ export function createCover(work: Work): HTMLElement {
   const cover = document.createElement("img");
   cover.className = coverStyle;
   cover.src = `https://covers.openlibrary.org/b/id/${work.cover_id}-L.jpg`;
-  cover.alt = `Copertina di ${work.title}`;
+  cover.alt = `Cover of ${work.title}`;
   return cover;
 }
 
@@ -35,7 +34,7 @@ function updateStar(button: HTMLButtonElement, work: Work): void {
     ?.setAttribute("icon", favorite ? "ph:star-fill" : "ph:star");
   button.setAttribute(
     "aria-label",
-    favorite ? "Togli dai preferiti" : "Aggiungi ai preferiti",
+    favorite ? "Remove from favourites" : "Add to favourites",
   );
 }
 
@@ -43,20 +42,15 @@ export function createFavoriteButton(work: Work): HTMLButtonElement {
   const button = document.createElement("button");
   button.type = "button";
   button.className = actionStyle;
-  button.dataset.key = work.key;
   const icon = document.createElement("iconify-icon");
   icon.setAttribute("aria-hidden", "true");
   button.append(icon);
 
   updateStar(button, work);
 
-  button.addEventListener("click", (e) => {
-    e.stopPropagation(); // se no si apre la modale
+  button.addEventListener("click", () => {
     toggleFavorite(work);
-    // lo stesso libro può avere due stelle: nella card e nella modale
-    document
-      .querySelectorAll<HTMLButtonElement>(`button[data-key="${work.key}"]`)
-      .forEach((star) => updateStar(star, work));
+    updateStar(button, work);
   });
   return button;
 }
@@ -67,17 +61,15 @@ export function createBookLink(work: Work): HTMLAnchorElement {
   link.href = `https://openlibrary.org${work.key}`;
   link.target = "_blank";
   link.rel = "noopener";
-  link.setAttribute("aria-label", `Apri ${work.title} su Open Library`);
+  link.setAttribute("aria-label", `Open ${work.title} on Open Library`);
   const icon = document.createElement("iconify-icon");
   icon.setAttribute("icon", "ph:arrow-up-right");
   icon.setAttribute("aria-hidden", "true");
   link.append(icon);
-  link.addEventListener("click", (e) => e.stopPropagation());
   return link;
 }
 
 export function getAuthorNames(work: Work): string {
-  return (
-    work.authors.map((author) => author.name).join(", ") || "Autore sconosciuto"
-  );
+  if (work.authors.length === 0) return "Unknown author";
+  return work.authors.map((author) => author.name).join(", ");
 }

@@ -22,13 +22,12 @@ export function cancelSearch(): void {
   controller?.abort();
 }
 
-// Loading data from API
 export async function getSearchedCategory(category: string, page = 1) {
-  state.container  = "Loading"
+  if (category.length <= 3) return;
   controller?.abort();
   controller = new AbortController();
-  if (category.length <= 3) return;
   try {
+    state.container = "Loading";
     updateLoaderState({ container: "Loading" });
     const params = new URLSearchParams( {category : category, page : String(page)})
     history.pushState(null, "", `?${params}`)
@@ -39,14 +38,11 @@ export async function getSearchedCategory(category: string, page = 1) {
     state.page = Math.max(1, Math.min(page, getTotalPages(data.works.length)));
     updateBooks(state);
     updatePagination(state);
-    return console.log("Dato richiesto", state.fetchedData);
   } catch (e: unknown) {
-    // ricerca annullata, non è un errore
+    // the search was cancelled by a new one
     if (e instanceof Error && e.name === "AbortError") return;
     state.container = "Error";
     updateLoaderState({ container: "Error" });
     console.error(e);
-    throw e;
-    
   }
 }
